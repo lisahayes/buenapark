@@ -1,7 +1,5 @@
 # buenaparkleakrepairpros.com
-# CF Pages natively resolves /path/ from /path/index.html
-# Keep only: .html extension redirect for any old indexed URLs
-/*.html  /:splat  301
-/water-damage/water-damage-restoration/*  /water-damage/  301
-/fire-damage/fire-damage-restoration/*  /fire-damage/  301
-/mold-removal/mold-removal/*  /mold-removal/  301
+# Cloudflare Pages serves /path/ from /path/index.html natively.
+# Retired area page: no verifiable place named "Buena Park Town Center" (December 2026).
+/locations/buena-park-town-center/ /locations/ 301
+/locations/buena-park-town-center /locations/ 301

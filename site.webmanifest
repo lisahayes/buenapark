@@ -1,11 +1,11 @@
 {
   "name": "Buena Park Leak Repair Experts",
   "short_name": "BP Leak Repair",
-  "description": "Leak detection and repair for Buena Park and North Orange County. Available 24/7.",
+  "description": "Leak detection and repair for Buena Park and nearby cities.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#042F2E",
-  "theme_color": "#042F2E",
+  "background_color": "#f6f3ec",
+  "theme_color": "#111111",
   "icons": [
     {
       "src": "/images/favicon-32.png",

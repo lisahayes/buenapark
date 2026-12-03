@@ -1,24 +1,29 @@
 (function () {
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.main-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+  var root = document.documentElement;
+  var burger = document.querySelector('.burger');
+  var drawer = document.querySelector('.mob-drawer');
+  var overlay = document.querySelector('.mob-overlay');
+  function setOpen(open) {
+    if (!drawer) return;
+    drawer.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    root.classList.toggle('no-scroll', open);
+    if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { var f = drawer.querySelector('a,button'); if (f) f.focus(); }
   }
-  var drops = document.querySelectorAll('.has-drop');
-  drops.forEach(function (d) {
-    var btn = d.querySelector('.drop-btn');
-    if (!btn) return;
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var wasOpen = d.classList.contains('open');
-      drops.forEach(function (o) { o.classList.remove('open'); o.querySelector('.drop-btn').setAttribute('aria-expanded', 'false'); });
-      if (!wasOpen) { d.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  if (burger) burger.addEventListener('click', function () { setOpen(!drawer.classList.contains('open')); });
+  document.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', function () { setOpen(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  var mq = window.matchMedia('(min-width: 769px)');
+  function onMq(e) { if (e.matches) setOpen(false); }
+  if (mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
+
+  document.querySelectorAll('.faq-q').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.parentNode.nextElementSibling;
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      a.style.maxHeight = open ? '0px' : a.scrollHeight + 'px';
     });
-  });
-  document.addEventListener('click', function () {
-    drops.forEach(function (o) { o.classList.remove('open'); o.querySelector('.drop-btn').setAttribute('aria-expanded', 'false'); });
   });
 })();
