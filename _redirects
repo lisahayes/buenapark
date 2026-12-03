@@ -3,16 +3,3 @@
 # Retired area page: no verifiable place named "Buena Park Town Center" (December 2026).
 /locations/buena-park-town-center/ /locations/ 301
 /locations/buena-park-town-center /locations/ 301
-# 301s for old URLs removed in the rebuild
-/fire-damage/ /services/ 301
-/fire-damage /services/ 301
-/mold-removal /services/ 301
-/mold-removal/ /services/ 301
-/services/drain-cleaning/ /services/ 301
-/services/drain-cleaning /services/ 301
-/services/gas-leak-detection-and-repair/ /services/ 301
-/services/gas-leak-detection-and-repair /services/ 301
-/services/water-meter-and-high-bill-leak-detection/ /services/ 301
-/services/water-meter-and-high-bill-leak-detection /services/ 301
-/water-damage /services/ 301
-/water-damage/ /services/ 301
